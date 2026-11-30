@@ -2,7 +2,7 @@ import { filterBlogs } from "../actions/blogs"
 import { getBlogs } from "../services/blogs"
 import Link from "next/link"
 
-
+export const instant = false
 
 const Blog = async ({
   searchParams,
