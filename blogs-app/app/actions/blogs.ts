@@ -9,14 +9,14 @@ export const createBlog = async (formData: FormData) => {
   const author = formData.get("author") as string;
   const url = formData.get("url") as string;
   const likes = formData.get("likes") as string;
-  addBlog(title, author, url, Number(likes));
+  await addBlog(title, author, url, Number(likes));
   revalidatePath("/blogs");
   redirect("/blogs");
 };
 
 export const postLike = async (formData: FormData) => {
   const id = Number(formData.get("id"));
-  incrementLikes(id);
+  await incrementLikes(id);
   revalidatePath("/blogs");
   revalidatePath(`/blogs/${id}`);
 };
