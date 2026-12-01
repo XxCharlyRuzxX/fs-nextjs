@@ -1,6 +1,9 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { blogs } from "../../db/schema";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "./session";
 
 type Blog = typeof blogs.$inferSelect;
 
@@ -33,12 +36,14 @@ export const addBlog = async (
   url: string,
   likes: number = 0,
 ): Promise<Blog | undefined> => {
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  });
+  const session = await auth();
+  if (!session) {
+    redirect("/login");
+  }
 
+  const user = await getCurrentUser()
   if (!user) {
-    return undefined;
+    throw new Error("Not logged in")
   }
 
   const [newBlog] = await db

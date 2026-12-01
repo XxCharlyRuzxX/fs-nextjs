@@ -15,6 +15,13 @@
       "when": 1796061988039,
       "tag": "0001_little_brood",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796082575221,
+      "tag": "0002_absurd_sprite",
+      "breakpoints": true
     }
   ]
 }

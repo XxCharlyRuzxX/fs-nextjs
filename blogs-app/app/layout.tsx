@@ -1,24 +1,25 @@
-import Link from "next/link"
+import "./globals.css";
+import AuthSessionProvider from "./components/SessionProvider";
+import NavBar from "./components/NavBar";
+import { NotificationProvider } from "./components/NotificationContext";
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en">
-      <body>
-        <nav>
-          <Link href="/">home</Link>
-          {" | "}
-          <Link href="/blogs">blogs</Link>
-          {" | "}
-          <Link href="/blogs/new">create new blog</Link>
-          {" | "}
-          <Link href="/users">users</Link>
-        </nav>
-        {children}
+      <body className="min-h-screen bg-slate-50 text-slate-800 antialiased">
+        <AuthSessionProvider>
+          <NotificationProvider>
+            <NavBar />
+            <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+              {children}
+            </main>
+          </NotificationProvider>
+        </AuthSessionProvider>
       </body>
     </html>
-  )
+  );
 }
