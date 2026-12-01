@@ -1,6 +1,7 @@
 import "./globals.css";
 import AuthSessionProvider from "./components/SessionProvider";
 import NavBar from "./components/NavBar";
+import Notification from "./components/Notification";
 import { NotificationProvider } from "./components/NotificationContext";
 
 export default function RootLayout({
@@ -15,6 +16,7 @@ export default function RootLayout({
           <NotificationProvider>
             <NavBar />
             <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+              <Notification />
               {children}
             </main>
           </NotificationProvider>

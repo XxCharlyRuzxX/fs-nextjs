@@ -1,8 +1,17 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { addBlog, incrementLikes } from "../services/blogs";
 import { revalidatePath } from "next/cache";
+import { getCurrentUser } from "../services/session";
+import {
+  addBlog,
+  getBlogById,
+  incrementLikes,
+} from "../services/blogs";
+import {
+  addBlogToReadingList,
+  markReadingListEntryAsRead,
+} from "../services/readingList";
 
 type CreateBlogState = {
   error: string;
@@ -30,7 +39,51 @@ export const createBlog = async (
   }
   await addBlog(title, author, url, Number(likes));
   revalidatePath("/blogs");
+  revalidatePath("/me");
   return { error: "", success: true, values };
+};
+
+export const addToReadingList = async (formData: FormData) => {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const blogId = Number(formData.get("blogId"));
+  if (!Number.isSafeInteger(blogId) || blogId <= 0) {
+    throw new Error("Invalid blog ID");
+  }
+
+  const blog = await getBlogById(blogId);
+  if (!blog) {
+    throw new Error("Blog not found");
+  }
+  if (blog.userId === user.id) {
+    throw new Error("You cannot add your own blog to the reading list");
+  }
+
+  await addBlogToReadingList(user.id, blog.id);
+  revalidatePath(`/blogs/${blog.id}`);
+  revalidatePath("/me");
+};
+
+export const markReadingListAsRead = async (formData: FormData) => {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const entryId = Number(formData.get("entryId"));
+  if (!Number.isSafeInteger(entryId) || entryId <= 0) {
+    throw new Error("Invalid reading list entry ID");
+  }
+
+  const updated = await markReadingListEntryAsRead(user.id, entryId);
+  if (!updated) {
+    throw new Error("Reading list entry not found");
+  }
+
+  revalidatePath("/me");
 };
 
 export const postLike = async (formData: FormData) => {

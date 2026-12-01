@@ -20,11 +20,11 @@ const Blog = async ({
         <form className="mb-8 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-end" action={filterBlogs}>
           <label className="flex-1 space-y-2 text-sm font-medium text-slate-700">
             Filter blogs
-            <input className="w-full rounded-md border border-slate-300 px-3 py-2 font-normal text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" type="text" name="filter" />
+            <input className="w-full rounded-md border border-slate-300 px-3 py-2 font-normal text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" data-testid="filter-input" type="text" name="filter" />
           </label>
-        <button className="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700" type="submit">Filter</button>
+        <button className="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700" data-testid="search-button" type="submit">Filter</button>
         </form>
-      <ul className="space-y-3">
+      <ul className="space-y-3" data-testid="blogs-list">
         {filteredBlogs.map(blog => (
           <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" key={blog.id}>
             <Link className="text-lg font-semibold text-slate-900 hover:text-indigo-600" href={`/blogs/${blog.id}`}>{blog.title}</Link>

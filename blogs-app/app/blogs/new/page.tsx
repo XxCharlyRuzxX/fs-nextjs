@@ -49,7 +49,7 @@ const NewBlog = () => {
         </div>
         <div>
           <label className="block space-y-2 text-sm font-medium text-slate-700">
-            Url
+            URL
             <input
               className="w-full rounded-md border border-slate-300 px-3 py-2 font-normal text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
               type="text"
@@ -65,7 +65,7 @@ const NewBlog = () => {
             <input className="w-full rounded-md border border-slate-300 px-3 py-2 font-normal text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" type="number" name="likes" />
           </label>
         </div>
-        <button className="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700" type="submit">Create</button>
+        <button className="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700" data-testid="create-blog-button" type="submit">Create</button>
         {state.error && <p className="text-sm text-red-600">{state.error}</p>}
       </form>
     </div>

@@ -42,12 +42,25 @@ export default function RegisterPage() {
         </div>
         <div>
           <label className="block space-y-2 text-sm font-medium text-slate-700">
-            Confirm password
+            Confirm Password
             <input className="w-full rounded-md border border-slate-300 px-3 py-2 font-normal text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" type="password" name="passwordConfirm" required />
           </label>
         </div>
-        <button className="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700" type="submit">Register</button>
-        {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+        <button className="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700" data-testid="register-button" type="submit">Register</button>
+        {state.error && (
+          <p
+            className="text-sm text-red-600"
+            data-testid={
+              state.errorField === "username"
+                ? "username-error"
+                : state.errorField === "passwordConfirm"
+                  ? "passwordConfirm-error"
+                  : "password-error"
+            }
+          >
+            {state.error}
+          </p>
+        )}
       </form>
     </div>
   )

@@ -1,6 +1,6 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { blogs } from "../../db/schema";
+import { blogs, readingList } from "../../db/schema";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "./session";
@@ -56,6 +56,15 @@ export const addBlog = async (
       userId: user.id,
     })
     .returning();
+
+  if (!newBlog) {
+    throw new Error("Failed to create blog");
+  }
+
+  await db
+    .insert(readingList)
+    .values({ userId: user.id, blogId: newBlog.id })
+    .onConflictDoNothing();
 
   return newBlog;
 };

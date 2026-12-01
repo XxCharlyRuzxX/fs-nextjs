@@ -22,6 +22,20 @@
       "when": 1796082575221,
       "tag": "0002_absurd_sprite",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796103705520,
+      "tag": "0003_early_deathbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796104216995,
+      "tag": "0004_chief_diamondback",
+      "breakpoints": true
     }
   ]
 }
